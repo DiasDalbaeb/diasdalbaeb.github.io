@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена — Диас, личный архив</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f2ed">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314140f'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' fill='%23f4f2ed' text-anchor='middle'%3EД%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .error {
+      min-height: calc(100vh - 65px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 64px;
+    }
+    .error__code {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stamp);
+    }
+    .error h1 {
+      margin-top: 16px;
+      font-size: clamp(36px, 6vw, 82px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      max-width: 16ch;
+    }
+    .error p {
+      margin-top: 20px;
+      max-width: 46ch;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .error .btn { margin-top: 32px; align-self: flex-start; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/" aria-label="На главную">
+        <span class="brand__mark" aria-hidden="true">Д</span>
+        <span class="brand__name">Диас</span>
+        <span class="brand__sub">/ Личный архив</span>
+      </a>
+      <div class="topbar__meta">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Алматы, KZ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap error">
+    <p class="error__code">Ошибка 404 / запись отсутствует</p>
+    <h1>Такой позиции в реестре нет.</h1>
+    <p>
+      Возможно, ссылка устарела или номер записи указан неверно.
+      Вернитесь в реестр — там все материалы с номерами и датами.
+    </p>
+    <a class="btn" href="/">Вернуться в реестр →</a>
+  </main>
+</body>
+</html>

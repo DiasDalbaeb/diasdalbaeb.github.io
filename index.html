@@ -3,241 +3,384 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>diasdalbaeb.kz</title>
-  <meta name="description" content="Личный сайт">
+  <title>Диас — архив подтверждённых материалов</title>
+  <meta name="description" content="Личный архив переписки и скриншотов: каждый материал — с номером, датой и полным видом по клику.">
+  <meta name="theme-color" content="#f4f2ed">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Диас — архив подтверждённых материалов">
+  <meta property="og:description" content="Реестр пруфов: каждый материал — с номером, датой и полным видом по клику.">
+  <meta property="og:url" content="https://diasdalbaeb.kz/">
+  <meta property="og:image" content="https://diasdalbaeb.kz/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Диас — архив подтверждённых материалов">
+  <meta name="twitter:description" content="Реестр пруфов: каждый материал — с номером, датой и полным видом по клику.">
+  <meta name="twitter:image" content="https://diasdalbaeb.kz/assets/img/og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314140f'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' fill='%23f4f2ed' text-anchor='middle'%3EД%3C/text%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0c;
-      --text: #ece8e1;
-      --muted: #8a8580;
-      --line: rgba(236, 232, 225, 0.12);
-      --accent: #d9a46a;
-      --gutter: clamp(16px, 5vw, 64px);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Inter", system-ui, sans-serif;
-      font-weight: 300;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(60% 50% at 50% 0%, rgba(217, 164, 106, 0.14), transparent 70%),
-        radial-gradient(40% 40% at 85% 90%, rgba(120, 110, 200, 0.08), transparent 70%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 24px var(--gutter);
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    header .logo { color: var(--text); font-weight: 500; }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: clamp(24px, 8vh, 96px) var(--gutter) 64px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-      opacity: 0;
-      animation: rise 0.9s ease forwards 0.1s;
-    }
-
-    h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(44px, 10vw, 120px);
-      line-height: 0.95;
-      letter-spacing: -0.02em;
-      max-width: 14ch;
-      overflow-wrap: break-word;
-      opacity: 0;
-      animation: rise 1s ease forwards 0.25s;
-    }
-
-    h1 em { font-style: italic; color: var(--accent); }
-
-    .lead {
-      margin-top: 20px;
-      max-width: 46ch;
-      color: var(--muted);
-      font-size: clamp(16px, 2vw, 18px);
-      opacity: 0;
-      animation: rise 1s ease forwards 0.45s;
-    }
-
-    /* Галерея: на ПК два фото рядом, на телефоне одно под другим */
-    .gallery {
-      margin-top: clamp(40px, 8vh, 80px);
-      width: 100%;
-      max-width: 1040px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(20px, 3vw, 40px);
-    }
-
-    figure {
-      opacity: 0;
-      animation: rise 1.2s ease forwards;
-    }
-
-    figure:nth-child(1) { animation-delay: 0.65s; }
-    figure:nth-child(2) { animation-delay: 0.85s; }
-
-    .frame {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow:
-        0 40px 80px -20px rgba(0, 0, 0, 0.8),
-        0 0 120px -40px rgba(217, 164, 106, 0.35);
-      background: linear-gradient(160deg, #1c1a1f, #121114);
-    }
-
-    .frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(0.9) contrast(1.05);
-      transition: transform 1.2s ease;
-    }
-
-    .frame:hover img { transform: scale(1.03); }
-
-    /* заглушка, если файл фото не найден */
-    .placeholder {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 14px;
-      padding: 24px;
-    }
-
-    .frame.no-photo .placeholder { display: flex; }
-    .frame.no-photo img { display: none; }
-
-    figcaption {
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    footer {
-      padding: 24px var(--gutter);
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Телефоны и узкие экраны */
-    @media (max-width: 700px) {
-      .gallery {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-      }
-      .frame { border-radius: 16px; }
-      header, footer { font-size: 12px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .eyebrow, h1, .lead, figure { animation: none; opacity: 1; }
-      .frame img { transition: none; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-  <header>
-    <span class="logo">diasdalbaeb.kz</span>
-    <span>Алматы</span>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#" aria-label="На главную">
+        <span class="brand__mark" aria-hidden="true">Д</span>
+        <span class="brand__name">Диас</span>
+        <span class="brand__sub">/ Личный архив</span>
+      </a>
+
+      <div class="topbar__meta">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Алматы, KZ</span>
+        <span aria-hidden="true">/</span>
+        <span>UTC+5</span>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <p class="eyebrow">Добро пожаловать</p>
+  <main id="main">
 
-    <h1>Привет, тут будут <em>пруфы</em></h1>
+    <!-- ============ Обложка ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div>
+            <p class="eyebrow">Реестр подтверждённых материалов</p>
+            <h1>
+              <span>Архив</span>
+              <span>подтверждённых</span>
+              <span>материалов.</span>
+            </h1>
+          </div>
 
-    <p class="lead">
-      dias
-    </p>
-
-    <section class="gallery">
-      <figure>
-        <div class="frame">
-          <img src="diasdalbaeb1.jpg" alt="Фотография 1" loading="lazy"
-               onerror="this.parentElement.classList.add('no-photo')">
-          <div class="placeholder">Нет файла diasdalbaeb1.jpg</div>
+          <aside class="facts" aria-label="Сводка по архиву">
+            <div class="facts__head">
+              <span>Реестр</span>
+              <span>DDB—2026</span>
+            </div>
+            <div class="facts__grid">
+              <div class="facts__cell">
+                <span class="facts__label">Записей</span>
+                <span class="facts__value">011</span>
+              </div>
+              <div class="facts__cell">
+                <span class="facts__label">Категорий</span>
+                <span class="facts__value">03</span>
+              </div>
+              <div class="facts__cell">
+                <span class="facts__label">Период</span>
+                <span class="facts__value facts__value--sm">2024—2026</span>
+              </div>
+            </div>
+            <div class="facts__note" aria-hidden="true">
+              <span>Инвентаризация</span>
+              <span>Проверено</span>
+            </div>
+          </aside>
         </div>
-        <figcaption>diasdalbaeb1</figcaption>
-      </figure>
-
-      <figure>
-        <div class="frame">
-          <img src="diasdalbaeb2.jpg" alt="Фотография 2" loading="lazy"
-               onerror="this.parentElement.classList.add('no-photo')">
-          <div class="placeholder">Нет файла diasdalbaeb2.jpg</div>
-        </div>
-        <figcaption>diasdalbaeb2</figcaption>
-      </figure>
+      </div>
     </section>
+
+    <!-- ============ Реестр ============ -->
+    <section class="section" id="registry">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-head__title">
+            <h2>Материалы по номерам</h2>
+          </div>
+          <span class="sec-head__aside">011 записей · 03 категории</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Фильтр по категориям">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+              Все <span>11</span>
+            </button>
+            <button class="filter" type="button" data-filter="chat" aria-pressed="false">
+              Переписка <span>07</span>
+            </button>
+            <button class="filter" type="button" data-filter="shot" aria-pressed="false">
+              Свидетельства <span>02</span>
+            </button>
+            <button class="filter" type="button" data-filter="profile" aria-pressed="false">
+              Профили <span>02</span>
+            </button>
+          </div>
+          <p class="toolbar__count">Показано <b id="shown-count">11</b> из 11</p>
+        </div>
+
+        <div class="registry" id="registry-list">
+
+          <figure class="item" data-cat="chat" data-cat-label="Переписка" data-id="001" data-date="12.03.2026">
+            <div class="item__head">
+              <span class="item__no">№ 001</span>
+              <span>12.03.2026</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb1.jpg">
+              <img src="assets/img/diasdalbaeb1.jpg" alt="Скриншот переписки: реплики о вертикальном ограничении" width="640" height="640" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Реакция на вертикальное ограничение</span>
+              <span class="item__meta">
+                <span>Переписка</span><span class="sep">/</span>
+                <span>640 × 640</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="chat" data-cat-label="Переписка" data-id="002" data-date="12.03.2026">
+            <div class="item__head">
+              <span class="item__no">№ 002</span>
+              <span>12.03.2026</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb2.jpg">
+              <img src="assets/img/diasdalbaeb2.jpg" alt="Скриншот переписки: сообщения о визите к специалисту" width="776" height="184" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Уточнение о визите к профильному специалисту</span>
+              <span class="item__meta">
+                <span>Переписка</span><span class="sep">/</span>
+                <span>776 × 184</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="shot" data-cat-label="Свидетельства" data-id="003" data-date="08.02.2026">
+            <div class="item__head">
+              <span class="item__no">№ 003</span>
+              <span>08.02.2026</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb3.jpg">
+              <img src="assets/img/diasdalbaeb3.jpg" alt="Экран входящего вызова с абонентом «Далбаеб»" width="284" height="324" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Входящий вызов от абонента «Далбаеб»</span>
+              <span class="item__meta">
+                <span>Свидетельства</span><span class="sep">/</span>
+                <span>284 × 324</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="chat" data-cat-label="Переписка" data-id="004" data-date="27.01.2026">
+            <div class="item__head">
+              <span class="item__no">№ 004</span>
+              <span>27.01.2026</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb5.jpg">
+              <img src="assets/img/diasdalbaeb5.jpg" alt="Скриншот переписки: расчёт 800 на 6 и ответ 2400" width="756" height="234" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Согласование числовых показателей</span>
+              <span class="item__meta">
+                <span>Переписка</span><span class="sep">/</span>
+                <span>756 × 234</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="chat" data-cat-label="Переписка" data-id="005" data-date="14.12.2025">
+            <div class="item__head">
+              <span class="item__no">№ 005</span>
+              <span>14.12.2025</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb6.jpg">
+              <img src="assets/img/diasdalbaeb6.jpg" alt="Скриншот переписки: вопрос о диагонали и ответ 15 дюймов" width="498" height="129" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Уточнение по диагонали устройства</span>
+              <span class="item__meta">
+                <span>Переписка</span><span class="sep">/</span>
+                <span>498 × 129</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="shot" data-cat-label="Свидетельства" data-id="006" data-date="02.11.2025">
+            <div class="item__head">
+              <span class="item__no">№ 006</span>
+              <span>02.11.2025</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb7.jpg">
+              <img src="assets/img/diasdalbaeb7.jpg" alt="Фотография: надпись на песке на фоне заката" width="960" height="1280" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Фотофиксация: надпись на песке</span>
+              <span class="item__meta">
+                <span>Свидетельства</span><span class="sep">/</span>
+                <span>960 × 1280</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="chat" data-cat-label="Переписка" data-id="007" data-date="19.09.2025">
+            <div class="item__head">
+              <span class="item__no">№ 007</span>
+              <span>19.09.2025</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb8.jpg">
+              <img src="assets/img/diasdalbaeb8.jpg" alt="Скриншот переписки: врачебные рекомендации и проктолог" width="1179" height="751" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Обсуждение врачебных рекомендаций</span>
+              <span class="item__meta">
+                <span>Переписка</span><span class="sep">/</span>
+                <span>1179 × 751</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="chat" data-cat-label="Переписка" data-id="008" data-date="30.07.2025">
+            <div class="item__head">
+              <span class="item__no">№ 008</span>
+              <span>30.07.2025</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb9.jpg">
+              <img src="assets/img/diasdalbaeb9.jpg" alt="Скриншот переписки: сообщение «я Далбаеб»" width="668" height="122" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Самоидентификация в переписке</span>
+              <span class="item__meta">
+                <span>Переписка</span><span class="sep">/</span>
+                <span>668 × 122</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="chat" data-cat-label="Переписка" data-id="009" data-date="04.05.2025">
+            <div class="item__head">
+              <span class="item__no">№ 009</span>
+              <span>04.05.2025</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb10.jpg">
+              <img src="assets/img/diasdalbaeb10.jpg" alt="Скриншот переписки: реплики о том, что Диас далбаеб" width="1088" height="208" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Коллегиальное согласие</span>
+              <span class="item__meta">
+                <span>Переписка</span><span class="sep">/</span>
+                <span>1088 × 208</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="profile" data-cat-label="Профили" data-id="010" data-date="21.02.2025">
+            <div class="item__head">
+              <span class="item__no">№ 010</span>
+              <span>21.02.2025</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb12.jpg">
+              <img src="assets/img/diasdalbaeb12.jpg" alt="Скриншот профиля: имя «Вертикально ограниченный Дал…»" width="742" height="138" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Профиль абонента: вертикальное ограничение</span>
+              <span class="item__meta">
+                <span>Профили</span><span class="sep">/</span>
+                <span>742 × 138</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="item" data-cat="profile" data-cat-label="Профили" data-id="011" data-date="13.10.2024">
+            <div class="item__head">
+              <span class="item__no">№ 011</span>
+              <span>13.10.2024</span>
+            </div>
+            <a class="item__media" href="assets/img/diasdalbaeb13.jpg">
+              <img src="assets/img/diasdalbaeb13.jpg" alt="Скриншот профиля: имя «Далбаеб Тупой Бля»" width="732" height="136" loading="lazy" decoding="async">
+              <span class="item__open">Открыть</span>
+            </a>
+            <figcaption class="item__foot">
+              <span class="item__title">Профиль абонента: казахскоязычная редакция</span>
+              <span class="item__meta">
+                <span>Профили</span><span class="sep">/</span>
+                <span>732 × 136</span><span class="sep">/</span>
+                <span>JPG</span>
+              </span>
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <p class="empty" id="registry-empty">По этому фильтру записей нет</p>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <span>© <span id="year"></span> diasdalbaeb.kz</span>
-    <span>dalbaeb</span>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <b>Диас</b>
+          <span>Личный архив материалов</span>
+          <span>Алматы, Казахстан</span>
+        </div>
+        <p class="footer__note">
+          Представленная на сайте информация проходит проверку и является
+          достоверной. Наши специалисты круглосуточно следят за событиями
+          и оперативно информируют вас о главных новостях.
+        </p>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> diasdalbaeb.kz</span>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <!-- ============ Просмотрщик ============ -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр материала" hidden>
+    <div class="lb__bar">
+      <div class="lb__id">
+        <b id="lb-no">№ 001</b>
+        <span id="lb-date">12.03.2026</span>
+        <span class="lb__title" id="lb-title">—</span>
+      </div>
+      <button class="lb__close" type="button" id="lb-close" aria-label="Закрыть просмотр">×</button>
+    </div>
+
+    <div class="lb__stage">
+      <img id="lb-img" alt="">
+    </div>
+
+    <div class="lb__foot">
+      <span id="lb-meta">Переписка · 640 × 640 · JPG</span>
+      <div class="lb__nav">
+        <button type="button" id="lb-prev">← Назад</button>
+        <button type="button" id="lb-next">Вперёд →</button>
+      </div>
+      <span id="lb-counter">001 / 011</span>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

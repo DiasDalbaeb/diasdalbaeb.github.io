@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://diasdalbaeb.kz/sitemap.xml
